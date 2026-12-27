@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(MinilogueXdController VERSION 0.1.0 LANGUAGES C CXX)
+project(MinilogueXdController VERSION 0.1.1 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -24,10 +24,11 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/third_party/JUCE/CMakeLists.txt)
         PLUGIN_CODE Xd01
         FORMATS VST3 Standalone
         PRODUCT_NAME "minilogue xd Controller"
-        IS_MIDI_EFFECT TRUE
+        IS_SYNTH TRUE          # an instrument, like the other controllers: DAWs hide or refuse a plugin without any sound output
+        IS_MIDI_EFFECT FALSE
         NEEDS_MIDI_INPUT TRUE
         NEEDS_MIDI_OUTPUT TRUE
-        VST3_CATEGORIES Tools
+        VST3_CATEGORIES Instrument External
         COPY_PLUGIN_AFTER_BUILD FALSE)
     target_sources(MinilogueXdController PRIVATE src/Plugin.cpp)
     target_include_directories(MinilogueXdController PRIVATE src)
